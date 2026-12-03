@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+\centering
+\caption{E1: resultados medidos del router}
+\begin{tabular}{lrrr}\hline
+Configuración & Exactitud & Consist. & s/consulta\\\hline
+deterministic & 77.8\% & 94.4\% & 1.88 \\
+balanced & 75.9\% & 88.9\% & 1.87 \\
+creative & 79.6\% & 88.9\% & 1.85 \\
+\hline\end{tabular}\end{table}
+\begin{table}[!ht]
+\centering
+\caption{E2: resultados medidos del router}
+\begin{tabular}{lrrr}\hline
+Configuración & Exactitud & Consist. & s/consulta\\\hline
+zero-shot & 77.8\% & 100.0\% & 2.94 \\
+few-shot & 77.8\% & 94.4\% & 1.92 \\
+cot & 83.3\% & 100.0\% & 2.86 \\
+\hline\end{tabular}\end{table}
+\begin{table}[!ht]\centering\caption{E3: comparación del agente}
+\begin{tabular}{lrrr}\hline
+Diseño & Éxito & LLM/consulta & s/consulta\\\hline
+retries=0 & 83.3\% & 0.33 & 1.69 \\
+retries=2 & 83.3\% & 0.33 & 1.26 \\
+\hline\end{tabular}\end{table}

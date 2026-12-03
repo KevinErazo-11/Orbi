@@ -1,0 +1,4 @@
+................TRACE_R7_JSON ['route', 'route_check', 'route_retry', 'route', 'route_check', 'search', 'merge', 'check_results', 'respond'] ['JSONDecodeError']
+...TRACE_R7_SEARCH ['route', 'route_check', 'search', 'merge', 'check_results', 'retry_search', 'search', 'merge', 'check_results', 'respond'] ['Busca documento de Poisson', 'poisson']
+....................................
+55 passed in 0.54s

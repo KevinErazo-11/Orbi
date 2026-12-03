@@ -1,0 +1,4 @@
+Experimentos Double DQN para el entorno Acrobot-v1.
+La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar
+la selección de la acción y la evaluación de su valor. Se analizan tasas de éxito,
+longitud de episodios, semillas y estabilidad entre ejecuciones.

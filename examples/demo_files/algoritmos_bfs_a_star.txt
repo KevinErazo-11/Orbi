@@ -1,0 +1,4 @@
+Búsqueda BFS y algoritmo A estrella (A*) en grafos.
+BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo.
+A* combina costo acumulado g(n) con heurística h(n) para priorizar nodos.
+Ejemplo: rutas de un agente en FrozenLake y navegación por cuadrículas.

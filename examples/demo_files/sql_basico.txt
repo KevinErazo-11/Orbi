@@ -1,0 +1,4 @@
+Consultas SQL con SQLite: SELECT, WHERE, GROUP BY, ORDER BY, JOIN.
+Ejemplo: SELECT sku, SUM(quantity) FROM sales GROUP BY sku;
+Se recomienda limitar el acceso a tablas de solo lectura para herramientas de IA.
+Las agregaciones comerciales deben calcularse directamente en la base de datos.

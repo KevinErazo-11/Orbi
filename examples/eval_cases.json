@@ -1,0 +1,152 @@
+[
+  {
+    "query": "Busca el archivo sobre distribución de Poisson",
+    "expected_filename": "probabilidad_poisson.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Encuentra el documento donde se explica esperanza y varianza de Poisson",
+    "expected_filename": "probabilidad_poisson.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué dice el material de Poisson sobre la media?",
+    "expected_filename": "probabilidad_poisson.md",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca las notas sobre teorema de Bayes",
+    "expected_filename": "teorema_bayes.txt",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué dice el documento del teorema de Bayes?",
+    "expected_filename": "teorema_bayes.txt",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca el informe DQN para CartPole",
+    "expected_filename": "rl_dqn_cartpole.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Encuentra el archivo donde hablan de replay buffer y target network",
+    "expected_filename": "rl_dqn_cartpole.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué dice el benchmark DQN CartPole sobre las semillas?",
+    "expected_filename": "rl_dqn_cartpole.md",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca el experimento Double DQN para Acrobot",
+    "expected_filename": "double_dqn_acrobot.txt",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué contiene el documento Double DQN Acrobot?",
+    "expected_filename": "double_dqn_acrobot.txt",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca notas de aprendizaje federado non-IID",
+    "expected_filename": "federated_iid_non_iid.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Encuentra el material de FedAvg y clientes heterogéneos",
+    "expected_filename": "federated_iid_non_iid.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca el notebook de aprendizaje federado",
+    "expected_filename": "federated_lab.ipynb",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué contiene el notebook federated_lab?",
+    "expected_filename": "federated_lab.ipynb",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca un archivo sobre transformada Fourier y filtros de imagen",
+    "expected_filename": "procesamiento_fourier.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué dice el material de Fourier 2D?",
+    "expected_filename": "procesamiento_fourier.md",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca el texto del algoritmo BFS y A estrella",
+    "expected_filename": "algoritmos_bfs_a_star.txt",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Encuentra material sobre ruta óptima en FrozenLake",
+    "expected_filename": "algoritmos_bfs_a_star.txt",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca el manual de sincronización de OneDrive en Ubuntu",
+    "expected_filename": "soporte_linux_ubuntu.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué dice el texto de Wayland y X11?",
+    "expected_filename": "soporte_linux_ubuntu.md",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca el documento de phishing y préstamos no solicitados",
+    "expected_filename": "phishing_biess.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca las notas sobre rotación y stock mínimo",
+    "expected_filename": "inventario_stock_empresa.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "¿Qué dice el documento de inventario sobre el punto de reorden?",
+    "expected_filename": "inventario_stock_empresa.md",
+    "expected_intent": "qa"
+  },
+  {
+    "query": "Busca el documento de servicios universitarios Yachay Tech",
+    "expected_filename": "orientacion_yachay.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca el archivo de consultas SQL y GROUP BY",
+    "expected_filename": "sql_basico.txt",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca apuntes de redes neuronales y backpropagation",
+    "expected_filename": "redes_neuronales.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca las notas de Ollama y modelos locales",
+    "expected_filename": "linux_ollama_local.md",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca el PDF de distribución exponencial y gamma",
+    "expected_filename": "estadistica_exponencial_gamma.pdf",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca CSV de ventas tienda demo",
+    "expected_filename": "ventas_tienda_demo.csv",
+    "expected_intent": "search"
+  },
+  {
+    "query": "Busca configuración JSON de modelos para Orbi",
+    "expected_filename": "config_modelos.json",
+    "expected_intent": "search"
+  }
+]

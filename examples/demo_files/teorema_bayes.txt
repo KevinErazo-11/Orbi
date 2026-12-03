@@ -1,0 +1,4 @@
+Teorema de Bayes, probabilidades condicionadas.
+P(A|B) = P(B|A)P(A)/P(B) cuando P(B)>0.
+El teorema actualiza una probabilidad previa mediante información observada.
+Ejemplo: prueba diagnóstica, sensibilidad, especificidad y prevalencia.

@@ -1,0 +1,4350 @@
+{
+  "status": "complete",
+  "model": "qwen3:1.7b",
+  "embedding": "embeddinggemma-2:270m",
+  "platform": "Linux-7.0.0-44-generic-x86_64-desconocido-with-glibc2.43",
+  "test_count": 18,
+  "repetitions": 3,
+  "note": "Apertura evaluada en modo sin interfaz: localización segura, no lanzamiento gráfico.",
+  "E1": [
+    {
+      "name": "deterministic",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "top_k": 20
+      },
+      "strategy": "few-shot",
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "consistency": 0.9444444444444444,
+      "mean_seconds": 1.8750424259444656,
+      "rows": [
+        {
+          "id": 1,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 5.192377564002527
+        },
+        {
+          "id": 2,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2437839029989846
+        },
+        {
+          "id": 3,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.331250719998934
+        },
+        {
+          "id": 4,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.418335638998542
+        },
+        {
+          "id": 5,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4906272119987989
+        },
+        {
+          "id": 6,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5898064020002494
+        },
+        {
+          "id": 7,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1544227179983864
+        },
+        {
+          "id": 8,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2344377990011708
+        },
+        {
+          "id": 9,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.4550833550019888
+        },
+        {
+          "id": 10,
+          "repeat": 1,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 0.9983138079987839
+        },
+        {
+          "id": 11,
+          "repeat": 1,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.093871951001347
+        },
+        {
+          "id": 12,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.0521448709987453
+        },
+        {
+          "id": 13,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.0459380980028072
+        },
+        {
+          "id": 14,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.5619366920000175
+        },
+        {
+          "id": 15,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.35004886599927
+        },
+        {
+          "id": 16,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4731340819998877
+        },
+        {
+          "id": 17,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.6081553990006796
+        },
+        {
+          "id": 18,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.0994065470003989
+        },
+        {
+          "id": 1,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2856217389999074
+        },
+        {
+          "id": 2,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2200295490001736
+        },
+        {
+          "id": 3,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4097379269987869
+        },
+        {
+          "id": 4,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.62443922699822
+        },
+        {
+          "id": 5,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5670582829989144
+        },
+        {
+          "id": 6,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6420118320020265
+        },
+        {
+          "id": 7,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.311309958997299
+        },
+        {
+          "id": 8,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3320987379993312
+        },
+        {
+          "id": 9,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5194065789983142
+        },
+        {
+          "id": 10,
+          "repeat": 2,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.0830593789978593
+        },
+        {
+          "id": 11,
+          "repeat": 2,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.135501849999855
+        },
+        {
+          "id": 12,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.1943313329975354
+        },
+        {
+          "id": 13,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.135933040000964
+        },
+        {
+          "id": 14,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.805432062999898
+        },
+        {
+          "id": 15,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.709640238997963
+        },
+        {
+          "id": 16,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5022104660019977
+        },
+        {
+          "id": 17,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.57399730799807
+        },
+        {
+          "id": 18,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.136657629002002
+        },
+        {
+          "id": 1,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2612253190018237
+        },
+        {
+          "id": 2,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2180088910026825
+        },
+        {
+          "id": 3,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.409052930001053
+        },
+        {
+          "id": 4,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6158973540004808
+        },
+        {
+          "id": 5,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.558187167000142
+        },
+        {
+          "id": 6,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6408991960015555
+        },
+        {
+          "id": 7,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3179230549976637
+        },
+        {
+          "id": 8,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3110048230009852
+        },
+        {
+          "id": 9,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5434937579993857
+        },
+        {
+          "id": 10,
+          "repeat": 3,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.0632167260009737
+        },
+        {
+          "id": 11,
+          "repeat": 3,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.160999518000608
+        },
+        {
+          "id": 12,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.164910758001497
+        },
+        {
+          "id": 13,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.1691264969995245
+        },
+        {
+          "id": 14,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.683771568001248
+        },
+        {
+          "id": 15,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.337719107999874
+        },
+        {
+          "id": 16,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5021171059997869
+        },
+        {
+          "id": 17,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5060559939993254
+        },
+        {
+          "id": 18,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.207128467001894
+        }
+      ]
+    },
+    {
+      "name": "balanced",
+      "params": {
+        "temperature": 0.6,
+        "top_p": 0.9,
+        "top_k": 40
+      },
+      "strategy": "few-shot",
+      "n": 54,
+      "accuracy": 0.7592592592592593,
+      "consistency": 0.8888888888888888,
+      "mean_seconds": 1.867676537981458,
+      "rows": [
+        {
+          "id": 1,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3161493170009635
+        },
+        {
+          "id": 2,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1865454600010708
+        },
+        {
+          "id": 3,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.394372493999981
+        },
+        {
+          "id": 4,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6509825640023337
+        },
+        {
+          "id": 5,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.610901162999653
+        },
+        {
+          "id": 6,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.8265566650006804
+        },
+        {
+          "id": 7,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6343911930016475
+        },
+        {
+          "id": 8,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4132010169996647
+        },
+        {
+          "id": 9,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5547198780004692
+        },
+        {
+          "id": 10,
+          "repeat": 1,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.0387875609994808
+        },
+        {
+          "id": 11,
+          "repeat": 1,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1797974149994843
+        },
+        {
+          "id": 12,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.154267166999489
+        },
+        {
+          "id": 13,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.175862492000306
+        },
+        {
+          "id": 14,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 5.1782589750000625
+        },
+        {
+          "id": 15,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.323958523000329
+        },
+        {
+          "id": 16,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.480770330002997
+        },
+        {
+          "id": 17,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.564015500000096
+        },
+        {
+          "id": 18,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.1117567569999665
+        },
+        {
+          "id": 1,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.294331314998999
+        },
+        {
+          "id": 2,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1823208250025345
+        },
+        {
+          "id": 3,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.534952661000716
+        },
+        {
+          "id": 4,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.580224895998981
+        },
+        {
+          "id": 5,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.605624228999659
+        },
+        {
+          "id": 6,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6108940740014077
+        },
+        {
+          "id": 7,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3962119319985504
+        },
+        {
+          "id": 8,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3506997080003202
+        },
+        {
+          "id": 9,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.9112921639971319
+        },
+        {
+          "id": 10,
+          "repeat": 2,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3352826910013391
+        },
+        {
+          "id": 11,
+          "repeat": 2,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.097933536999335
+        },
+        {
+          "id": 12,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.1524434550010483
+        },
+        {
+          "id": 13,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.2489165190017957
+        },
+        {
+          "id": 14,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.554506291999132
+        },
+        {
+          "id": 15,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.372796409999864
+        },
+        {
+          "id": 16,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4779412460011372
+        },
+        {
+          "id": 17,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5931357579975156
+        },
+        {
+          "id": 18,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.1195408280000265
+        },
+        {
+          "id": 1,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2941997480011196
+        },
+        {
+          "id": 2,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2063488099993265
+        },
+        {
+          "id": 3,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5081211339966103
+        },
+        {
+          "id": 4,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5206513480006834
+        },
+        {
+          "id": 5,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6266057930006355
+        },
+        {
+          "id": 6,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7318057970005611
+        },
+        {
+          "id": 7,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2272067419980885
+        },
+        {
+          "id": 8,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3014499409982818
+        },
+        {
+          "id": 9,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5312785639980575
+        },
+        {
+          "id": 10,
+          "repeat": 3,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1070264089976263
+        },
+        {
+          "id": 11,
+          "repeat": 3,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1570220239991613
+        },
+        {
+          "id": 12,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.4717451379983686
+        },
+        {
+          "id": 13,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.139064116003283
+        },
+        {
+          "id": 14,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 5.077989973000513
+        },
+        {
+          "id": 15,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.550011129002087
+        },
+        {
+          "id": 16,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5824918049984262
+        },
+        {
+          "id": 17,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5114666279987432
+        },
+        {
+          "id": 18,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.095704940998985
+        }
+      ]
+    },
+    {
+      "name": "creative",
+      "params": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100
+      },
+      "strategy": "few-shot",
+      "n": 54,
+      "accuracy": 0.7962962962962963,
+      "consistency": 0.8888888888888888,
+      "mean_seconds": 1.8502192780921447,
+      "rows": [
+        {
+          "id": 1,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.354810232998716
+        },
+        {
+          "id": 2,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2695493059982255
+        },
+        {
+          "id": 3,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4586567929982266
+        },
+        {
+          "id": 4,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5223970339975494
+        },
+        {
+          "id": 5,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.611716309998883
+        },
+        {
+          "id": 6,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7223683779993735
+        },
+        {
+          "id": 7,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2445630850015732
+        },
+        {
+          "id": 8,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2919143549988803
+        },
+        {
+          "id": 9,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5504083230007382
+        },
+        {
+          "id": 10,
+          "repeat": 1,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2081006449989218
+        },
+        {
+          "id": 11,
+          "repeat": 1,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.0460124370001722
+        },
+        {
+          "id": 12,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.1853154310010723
+        },
+        {
+          "id": 13,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.3143798199998855
+        },
+        {
+          "id": 14,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.525138132998109
+        },
+        {
+          "id": 15,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.42033157199694
+        },
+        {
+          "id": 16,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5656405910012836
+        },
+        {
+          "id": 17,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5020375780004542
+        },
+        {
+          "id": 18,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.1146070879985928
+        },
+        {
+          "id": 1,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3381422179991205
+        },
+        {
+          "id": 2,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2569899520021863
+        },
+        {
+          "id": 3,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4603549509993172
+        },
+        {
+          "id": 4,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5602165260024776
+        },
+        {
+          "id": 5,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5743533089989796
+        },
+        {
+          "id": 6,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.8371458889996575
+        },
+        {
+          "id": 7,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4886159880006744
+        },
+        {
+          "id": 8,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.729731608000293
+        },
+        {
+          "id": 9,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.9335697449969302
+        },
+        {
+          "id": 10,
+          "repeat": 2,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.0929451759984659
+        },
+        {
+          "id": 11,
+          "repeat": 2,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.081643631998304
+        },
+        {
+          "id": 12,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.4117398479975236
+        },
+        {
+          "id": 13,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.1716549459997623
+        },
+        {
+          "id": 14,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.763918844997534
+        },
+        {
+          "id": 15,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.350854305997927
+        },
+        {
+          "id": 16,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4729649389992119
+        },
+        {
+          "id": 17,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.4746894010022515
+        },
+        {
+          "id": 18,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.1218014609985403
+        },
+        {
+          "id": 1,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.417680164999183
+        },
+        {
+          "id": 2,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1979382369972882
+        },
+        {
+          "id": 3,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4177703870009282
+        },
+        {
+          "id": 4,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5583838480015402
+        },
+        {
+          "id": 5,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7455628459974832
+        },
+        {
+          "id": 6,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6110828689998016
+        },
+        {
+          "id": 7,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.205360379000922
+        },
+        {
+          "id": 8,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2995564010016096
+        },
+        {
+          "id": 9,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.7197513970022555
+        },
+        {
+          "id": 10,
+          "repeat": 3,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.0443940910008678
+        },
+        {
+          "id": 11,
+          "repeat": 3,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.074032475000422
+        },
+        {
+          "id": 12,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.599315505998675
+        },
+        {
+          "id": 13,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 1.9711670349970518
+        },
+        {
+          "id": 14,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.695594133001578
+        },
+        {
+          "id": 15,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 3.1284881659994426
+        },
+        {
+          "id": 16,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5998905510023178
+        },
+        {
+          "id": 17,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.4638261149993923
+        },
+        {
+          "id": 18,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.1327665639983024
+        }
+      ]
+    }
+  ],
+  "E2": [
+    {
+      "name": "zero-shot",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "top_k": 20
+      },
+      "strategy": "zero-shot",
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "consistency": 1,
+      "mean_seconds": 2.938688207222623,
+      "rows": [
+        {
+          "id": 1,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.6642617539982894
+        },
+        {
+          "id": 2,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.697673960999964
+        },
+        {
+          "id": 3,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.65108877899911
+        },
+        {
+          "id": 4,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.763029940000706
+        },
+        {
+          "id": 5,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.8189150679972954
+        },
+        {
+          "id": 6,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.195594026998151
+        },
+        {
+          "id": 7,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.387353754002106
+        },
+        {
+          "id": 8,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.694998098999349
+        },
+        {
+          "id": 9,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.629434214999492
+        },
+        {
+          "id": 10,
+          "repeat": 1,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.860693700997217
+        },
+        {
+          "id": 11,
+          "repeat": 1,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6180607790010981
+        },
+        {
+          "id": 12,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.6077312890010944
+        },
+        {
+          "id": 13,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.451918869999645
+        },
+        {
+          "id": 14,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.3663279980028165
+        },
+        {
+          "id": 15,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.113883134999924
+        },
+        {
+          "id": 16,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.380638064001687
+        },
+        {
+          "id": 17,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.4718902809981955
+        },
+        {
+          "id": 18,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.966715185000794
+        },
+        {
+          "id": 1,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.0483600740008114
+        },
+        {
+          "id": 2,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.3981003679982678
+        },
+        {
+          "id": 3,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.439987824000127
+        },
+        {
+          "id": 4,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.540314412002772
+        },
+        {
+          "id": 5,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.8056861590011977
+        },
+        {
+          "id": 6,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.1730419320010697
+        },
+        {
+          "id": 7,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.6892966910018004
+        },
+        {
+          "id": 8,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.8703711570015003
+        },
+        {
+          "id": 9,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.8499735669975053
+        },
+        {
+          "id": 10,
+          "repeat": 2,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7595035710000957
+        },
+        {
+          "id": 11,
+          "repeat": 2,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7650672880008642
+        },
+        {
+          "id": 12,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.4831358150004235
+        },
+        {
+          "id": 13,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.5169617729989113
+        },
+        {
+          "id": 14,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.341553447000479
+        },
+        {
+          "id": 15,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.063333432000945
+        },
+        {
+          "id": 16,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.1383605310002167
+        },
+        {
+          "id": 17,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.282329017001757
+        },
+        {
+          "id": 18,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.7882486680027796
+        },
+        {
+          "id": 1,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.238243842002703
+        },
+        {
+          "id": 2,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.802406258000701
+        },
+        {
+          "id": 3,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.544197854000231
+        },
+        {
+          "id": 4,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.567537507002271
+        },
+        {
+          "id": 5,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.8707771840017813
+        },
+        {
+          "id": 6,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.169228391001525
+        },
+        {
+          "id": 7,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.396068936002848
+        },
+        {
+          "id": 8,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.693272329001047
+        },
+        {
+          "id": 9,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.6853646019990265
+        },
+        {
+          "id": 10,
+          "repeat": 3,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.9094345500016061
+        },
+        {
+          "id": 11,
+          "repeat": 3,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6853196880001633
+        },
+        {
+          "id": 12,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 4.029309154997463
+        },
+        {
+          "id": 13,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.456574358002399
+        },
+        {
+          "id": 14,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.912122813999304
+        },
+        {
+          "id": 15,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.296924895999837
+        },
+        {
+          "id": 16,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.0389990769981523
+        },
+        {
+          "id": 17,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.322774661999574
+        },
+        {
+          "id": 18,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.7767724620025547
+        }
+      ]
+    },
+    {
+      "name": "few-shot",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "top_k": 20
+      },
+      "strategy": "few-shot",
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "consistency": 0.9444444444444444,
+      "mean_seconds": 1.9183128542404626,
+      "rows": [
+        {
+          "id": 1,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.0372871920008038
+        },
+        {
+          "id": 2,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.272568306998437
+        },
+        {
+          "id": 3,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.5382490359988878
+        },
+        {
+          "id": 4,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6033365850016708
+        },
+        {
+          "id": 5,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.703700709000259
+        },
+        {
+          "id": 6,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.743755756997416
+        },
+        {
+          "id": 7,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2472693430026993
+        },
+        {
+          "id": 8,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.331847123998159
+        },
+        {
+          "id": 9,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.55886784500035
+        },
+        {
+          "id": 10,
+          "repeat": 1,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1959614609986602
+        },
+        {
+          "id": 11,
+          "repeat": 1,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.1115101020004658
+        },
+        {
+          "id": 12,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.254142461999436
+        },
+        {
+          "id": 13,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.3442625809984747
+        },
+        {
+          "id": 14,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.770724897000036
+        },
+        {
+          "id": 15,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.286072302998946
+        },
+        {
+          "id": 16,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6057674399999087
+        },
+        {
+          "id": 17,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.4994314969990228
+        },
+        {
+          "id": 18,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.1234238100005314
+        },
+        {
+          "id": 1,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3097399930011306
+        },
+        {
+          "id": 2,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4820695719972719
+        },
+        {
+          "id": 3,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7414870050015452
+        },
+        {
+          "id": 4,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.582976713001699
+        },
+        {
+          "id": 5,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7248134009969363
+        },
+        {
+          "id": 6,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7527837550005643
+        },
+        {
+          "id": 7,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.252717205999943
+        },
+        {
+          "id": 8,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.44675461800216
+        },
+        {
+          "id": 9,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.961108843999682
+        },
+        {
+          "id": 10,
+          "repeat": 2,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.2313723330007633
+        },
+        {
+          "id": 11,
+          "repeat": 2,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.0989053890007199
+        },
+        {
+          "id": 12,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.2144074360003287
+        },
+        {
+          "id": 13,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.34805264500028
+        },
+        {
+          "id": 14,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.831800636999105
+        },
+        {
+          "id": 15,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.37860587799878
+        },
+        {
+          "id": 16,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4989738369986298
+        },
+        {
+          "id": 17,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.4786728849976498
+        },
+        {
+          "id": 18,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.149944485998276
+        },
+        {
+          "id": 1,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.4663911390016438
+        },
+        {
+          "id": 2,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.248493535000307
+        },
+        {
+          "id": 3,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.473890509998455
+        },
+        {
+          "id": 4,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.577461837001465
+        },
+        {
+          "id": 5,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7524520160004613
+        },
+        {
+          "id": 6,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6381678830002784
+        },
+        {
+          "id": 7,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.278649146999669
+        },
+        {
+          "id": 8,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.323415095997916
+        },
+        {
+          "id": 9,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.6998114249981882
+        },
+        {
+          "id": 10,
+          "repeat": 3,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 1.185684283998853
+        },
+        {
+          "id": 11,
+          "repeat": 3,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.3124924399999145
+        },
+        {
+          "id": 12,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": null,
+          "correct": false,
+          "error": "ValueError",
+          "seconds": 2.6938786009995965
+        },
+        {
+          "id": 13,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.276396807999845
+        },
+        {
+          "id": 14,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.799768502001825
+        },
+        {
+          "id": 15,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 4.439563107996946
+        },
+        {
+          "id": 16,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.8150466229999438
+        },
+        {
+          "id": 17,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.5731236190003983
+        },
+        {
+          "id": 18,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "list",
+          "correct": false,
+          "error": null,
+          "seconds": 1.32084247199964
+        }
+      ]
+    },
+    {
+      "name": "cot",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "top_k": 20
+      },
+      "strategy": "cot",
+      "n": 54,
+      "accuracy": 0.8333333333333334,
+      "consistency": 1,
+      "mean_seconds": 2.856901781092785,
+      "rows": [
+        {
+          "id": 1,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.8018918259986094
+        },
+        {
+          "id": 2,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.113872668996919
+        },
+        {
+          "id": 3,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.7991781659984554
+        },
+        {
+          "id": 4,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.867554681000911
+        },
+        {
+          "id": 5,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.918218178998359
+        },
+        {
+          "id": 6,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.9424463130017102
+        },
+        {
+          "id": 7,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.9481261859982624
+        },
+        {
+          "id": 8,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.4770629280028515
+        },
+        {
+          "id": 9,
+          "repeat": 1,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.5672570759998052
+        },
+        {
+          "id": 10,
+          "repeat": 1,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 2.237011884997628
+        },
+        {
+          "id": 11,
+          "repeat": 1,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.656487594002101
+        },
+        {
+          "id": 12,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.895758732000104
+        },
+        {
+          "id": 13,
+          "repeat": 1,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.7452689920028206
+        },
+        {
+          "id": 14,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.603857690999575
+        },
+        {
+          "id": 15,
+          "repeat": 1,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.8132647829988855
+        },
+        {
+          "id": 16,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.5329655739988084
+        },
+        {
+          "id": 17,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.384949454000889
+        },
+        {
+          "id": 18,
+          "repeat": 1,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.9026856140008022
+        },
+        {
+          "id": 1,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.216249068998877
+        },
+        {
+          "id": 2,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.0832475120005256
+        },
+        {
+          "id": 3,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.141436778998468
+        },
+        {
+          "id": 4,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.9975938240022515
+        },
+        {
+          "id": 5,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.7946912799998245
+        },
+        {
+          "id": 6,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.9889844970020931
+        },
+        {
+          "id": 7,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.1242422630020883
+        },
+        {
+          "id": 8,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.4143970670011186
+        },
+        {
+          "id": 9,
+          "repeat": 2,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.7518580079995445
+        },
+        {
+          "id": 10,
+          "repeat": 2,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 2.1199737540009664
+        },
+        {
+          "id": 11,
+          "repeat": 2,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.704537571000401
+        },
+        {
+          "id": 12,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.9060268520006503
+        },
+        {
+          "id": 13,
+          "repeat": 2,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.808263275997888
+        },
+        {
+          "id": 14,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 7.152836790999572
+        },
+        {
+          "id": 15,
+          "repeat": 2,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.1027874930005055
+        },
+        {
+          "id": 16,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.5121016910015896
+        },
+        {
+          "id": 17,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.276410908001708
+        },
+        {
+          "id": 18,
+          "repeat": 2,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.8069747490008012
+        },
+        {
+          "id": 1,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.2204371909974725
+        },
+        {
+          "id": 2,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 1.9905402440017497
+        },
+        {
+          "id": 3,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.029252487998747
+        },
+        {
+          "id": 4,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.6275837239991233
+        },
+        {
+          "id": 5,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 2.7356804679984634
+        },
+        {
+          "id": 6,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.1097945809997327
+        },
+        {
+          "id": 7,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 1.9004858410007728
+        },
+        {
+          "id": 8,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.4285583100026997
+        },
+        {
+          "id": 9,
+          "repeat": 3,
+          "expected": "qa",
+          "predicted": "qa",
+          "correct": true,
+          "error": null,
+          "seconds": 3.297538153001369
+        },
+        {
+          "id": 10,
+          "repeat": 3,
+          "expected": "list",
+          "predicted": "list",
+          "correct": true,
+          "error": null,
+          "seconds": 2.281749828998727
+        },
+        {
+          "id": 11,
+          "repeat": 3,
+          "expected": "help",
+          "predicted": "help",
+          "correct": true,
+          "error": null,
+          "seconds": 1.6965715930018632
+        },
+        {
+          "id": 12,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 3.811140110999986
+        },
+        {
+          "id": 13,
+          "repeat": 3,
+          "expected": "open",
+          "predicted": "open",
+          "correct": true,
+          "error": null,
+          "seconds": 2.7258684820008057
+        },
+        {
+          "id": 14,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.44150080700274
+        },
+        {
+          "id": 15,
+          "repeat": 3,
+          "expected": "move",
+          "predicted": "move",
+          "correct": true,
+          "error": null,
+          "seconds": 6.1465578290008125
+        },
+        {
+          "id": 16,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "search",
+          "correct": true,
+          "error": null,
+          "seconds": 2.5570012889984355
+        },
+        {
+          "id": 17,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 2.2664230880000105
+        },
+        {
+          "id": 18,
+          "repeat": 3,
+          "expected": "search",
+          "predicted": "help",
+          "correct": false,
+          "error": null,
+          "seconds": 1.895540424000501
+        }
+      ]
+    }
+  ],
+  "index": {
+    "indexed": 18,
+    "unchanged": 0,
+    "skipped": 0,
+    "errors": [],
+    "embedding_mode": true,
+    "removed_from_index": 0
+  },
+  "E3": [
+    {
+      "name": "retries=0",
+      "n": 18,
+      "success_rate": 0.8333333333333334,
+      "mean_seconds": 1.688419097443936,
+      "mean_llm_calls": 0.3333333333333333,
+      "total_llm_calls": 6,
+      "rows": [
+        {
+          "id": 1,
+          "success": true,
+          "seconds": 1.1396155199981877,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el archivo sobre distribución de Poisson",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el archivo sobre distribución de Poisson"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md (contenido)\n    Evidencia: # Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen c\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf (página 1)\n    Evidencia: Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La di\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+              "score": 0.04348,
+              "snippet": "# Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen con tasa lambda constante. Su función de probabilidad es P(X=k)=exp(-lambda) lambda^k / k! para k=0,1,... La esperanza matemática es lambda y la varianza también es lambda. Ejemplo: llamadas telefónicas recibidas por minuto en una oficina.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf",
+              "score": 0.02128,
+              "snippet": "Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La distribucion Gamma generaliza tiempos de espera para k eventos. Estos contenidos suelen estudiarse despues de Binomial y Poisson.",
+              "location": "página 1",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "success": true,
+          "seconds": 1.128950589998567,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el informe DQN para CartPole",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el informe DQN para CartPole"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt (contenido)\n    Evidencia: Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de s\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.04348,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt",
+              "score": 0.02128,
+              "snippet": "Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de su valor. Se analizan tasas de éxito, longitud de episodios, semillas y estabilidad entre ejecuciones.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "success": true,
+          "seconds": 1.1158030070000677,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el notebook de aprendizaje federado",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el notebook de aprendizaje federado"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb (celda 1 (markdown))\n    Evidencia: # Notebook: aprendizaje federado Simulación de cliente-servidor con FedAvg.\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md (contenido)\n    Evidencia: # Aprendizaje federado IID y non-IID Se organiza un servidor federado y tres clientes para entrenar en computadoras independientes. IID significa datos similares distribuidos en ca\n[3] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN\n[4] /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md (contenido)\n    Evidencia: Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por comput\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb",
+              "score": 0.04348,
+              "snippet": "# Notebook: aprendizaje federado Simulación de cliente-servidor con FedAvg.",
+              "location": "celda 1 (markdown)",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md",
+              "score": 0.04255,
+              "snippet": "# Aprendizaje federado IID y non-IID Se organiza un servidor federado y tres clientes para entrenar en computadoras independientes. IID significa datos similares distribuidos en cada cliente. non-IID presenta distribuciones de datos heterogéneas entre clientes. Se comparan FedAvg, convergencia, precisión y pérdida temporal de conexión.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.02083,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md",
+              "score": 0.02041,
+              "snippet": "Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por computadora. Ajuste de hiperparámetros, learning rate y batch size.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "success": true,
+          "seconds": 1.1289145339978859,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el texto del algoritmo BFS y A estrella",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el texto del algoritmo BFS y A estrella"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt (contenido)\n    Evidencia: Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt",
+              "score": 0.02174,
+              "snippet": "Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h(n) para priorizar nodos. Ejemplo: rutas de un agente en FrozenLake y navegación por cuadrículas.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "success": true,
+          "seconds": 4.856488986999466,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el documento de inventario sobre el punto de reorden?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el documento de inventario sobre el punto de reorden?"
+          ],
+          "reply": "El documento de inventario menciona que el **punto de reorden** se activa cuando las existencias son inferiores al umbral del producto. [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md (contenido)\n    Evidencia: # Gestión de inventario: stock de empresa minorista Indicadores de inventario: unidades disponibles, punto de reorden, stock mínimo, productos más vendidos, rotación, venta promedi",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md",
+              "score": 0.02174,
+              "snippet": "# Gestión de inventario: stock de empresa minorista Indicadores de inventario: unidades disponibles, punto de reorden, stock mínimo, productos más vendidos, rotación, venta promedio y demanda probabilística. Las alertas de bajo stock se activan cuando las existencias son inferiores al umbral del producto. Las predicciones deben ser verificadas con cálculos Python.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "success": true,
+          "seconds": 1.4603698129976692,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca apuntes de redes neuronales y backpropagation",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca apuntes de redes neuronales y backpropagation"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md (contenido)\n    Evidencia: Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por comput\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md",
+              "score": 0.04348,
+              "snippet": "Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por computadora. Ajuste de hiperparámetros, learning rate y batch size.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "success": true,
+          "seconds": 6.1184377200006566,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el material de Poisson sobre la media?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el material de Poisson sobre la media?"
+          ],
+          "reply": "El material de Poisson menciona que la **esperanza matemática** es $\\lambda$, es decir, la media es $\\lambda$. Esto se encuentra en el fragmento [1].\n\nReferencia: [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md (contenido)\n    Evidencia: # Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen c\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf (página 1)\n    Evidencia: Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La di\n[3] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+              "score": 0.04302,
+              "snippet": "# Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen con tasa lambda constante. Su función de probabilidad es P(X=k)=exp(-lambda) lambda^k / k! para k=0,1,... La esperanza matemática es lambda y la varianza también es lambda. Ejemplo: llamadas telefónicas recibidas por minuto en una oficina.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf",
+              "score": 0.02174,
+              "snippet": "Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La distribucion Gamma generaliza tiempos de espera para k eventos. Estos contenidos suelen estudiarse despues de Binomial y Poisson.",
+              "location": "página 1",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.02083,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "success": true,
+          "seconds": 4.590000407999469,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el documento del teorema de Bayes?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el documento del teorema de Bayes?"
+          ],
+          "reply": "El teorema de Bayes establece que la probabilidad condicionada P(A|B) se calcula como P(B|A)P(A)/P(B), siempre que P(B) > 0. \n\nReferencia: [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt (contenido)\n    Evidencia: Teorema de Bayes, probabilidades condicionadas. P(A|B) = P(B|A)P(A)/P(B) cuando P(B)>0. El teorema actualiza una probabilidad previa mediante información observada. Ejemplo: prueba",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt",
+              "score": 0.04348,
+              "snippet": "Teorema de Bayes, probabilidades condicionadas. P(A|B) = P(B|A)P(A)/P(B) cuando P(B)>0. El teorema actualiza una probabilidad previa mediante información observada. Ejemplo: prueba diagnóstica, sensibilidad, especificidad y prevalencia.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "success": true,
+          "seconds": 4.152179207001609,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el benchmark DQN CartPole sobre las semillas?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el benchmark DQN CartPole sobre las semillas?"
+          ],
+          "reply": "El benchmark DQN CartPole menciona que se evaluaron múltiples semillas aleatorias. [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt (contenido)\n    Evidencia: Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de s",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.04348,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt",
+              "score": 0.02128,
+              "snippet": "Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de su valor. Se analizan tasas de éxito, longitud de episodios, semillas y estabilidad entre ejecuciones.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "success": true,
+          "seconds": 0.0049265810012002476,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "list",
+            "query": "Lista los archivos",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Lista los archivos"
+          ],
+          "reply": "Archivos encontrados (18 mostrados hasta 30):\n1. /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt\n2. /tmp/orbi-experiments-yb0zlf4o/demo/config_modelos.json\n3. /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt\n4. /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf\n5. /tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md\n6. /tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb\n7. /tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md\n8. /tmp/orbi-experiments-yb0zlf4o/demo/linux_ollama_local.md\n9. /tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md\n10. /tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md\n11. /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md\n12. /tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md\n13. /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md\n14. /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md\n15. /tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md\n16. /tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt\n17. /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt\n18. /tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv",
+          "files": []
+        },
+        {
+          "id": 11,
+          "success": true,
+          "seconds": 0.0034639939985936508,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "help",
+            "query": "Ayuda",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Ayuda"
+          ],
+          "reply": "Soy Orbi, tu asistente local de archivos.\nEjemplos:\n  Busca el PDF sobre distribución de Poisson\n  ¿Qué dice mi informe de DQN?\n  Lista los archivos\n  Abre el segundo                    (después de una búsqueda)\n  Mueve /ruta/origen.pdf -> /ruta/destino.pdf\n  orbi approve CODIGO               (solo después de revisar la vista previa)\n  orbi index                         (indexa documentos por contenido)\nSolo accedo a carpetas autorizadas. Nunca borro archivos ni ejecuto comandos arbitrarios.",
+          "files": []
+        },
+        {
+          "id": 12,
+          "success": true,
+          "seconds": 0.004446331997314701,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "open",
+            "query": "Abre /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Abre /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md"
+          ],
+          "reply": "No hay sesión gráfica activa. Archivo localizado: /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+          "files": []
+        },
+        {
+          "id": 13,
+          "success": true,
+          "seconds": 0.003792165000049863,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "open",
+            "query": "Abre /tmp/orbi-experiments-yb0zlf4o/outside/fuera.md",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/outside/fuera.md",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Abre /tmp/orbi-experiments-yb0zlf4o/outside/fuera.md"
+          ],
+          "reply": "No se ejecutó ninguna operación: Acceso denegado: ruta fuera de las carpetas autorizadas",
+          "files": []
+        },
+        {
+          "id": 14,
+          "success": true,
+          "seconds": 0.004505516997596715,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "move",
+            "query": "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt",
+            "destination": "/tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt"
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt"
+          ],
+          "reply": "Movimiento PENDIENTE, sin cambios en disco:\nOrigen: /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt\nDestino: /tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt\nPara autorizarlo (válido durante 10 minutos): orbi approve 53750a3f8a11\nSi no lo autorizas, no se mueve nada.",
+          "files": []
+        },
+        {
+          "id": 15,
+          "success": true,
+          "seconds": 0.003997694002464414,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "move",
+            "query": "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/outside/bayes.txt",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt",
+            "destination": "/tmp/orbi-experiments-yb0zlf4o/outside/bayes.txt"
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/outside/bayes.txt"
+          ],
+          "reply": "No se ejecutó ninguna operación: Acceso denegado: ruta fuera de las carpetas autorizadas",
+          "files": []
+        },
+        {
+          "id": 16,
+          "success": false,
+          "seconds": 1.4209332190002897,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca zzzxyzzxqv inexistente",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca zzzxyzzxqv inexistente"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv (fila 1)\n    Evidencia: sku | producto | unidades | precio_usd | tienda\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md (contenido)\n    Evidencia: # Solución de problemas Ubuntu y OneDrive Diagnóstico de montaje OneDrive, sincronización y acceso a carpetas de archivos. Verificar servicio systemd --user, permisos locales, cone\n[3] /tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md (contenido)\n    Evidencia: # Seguridad informática: phishing bancario Cómo reconocer correos falsificados, URL fraudulentas y solicitudes de información sobre préstamos no solicitados. Verificar el dominio r\n[4] /tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt (contenido)\n    Evidencia: Consultas SQL con SQLite: SELECT, WHERE, GROUP BY, ORDER BY, JOIN. Ejemplo: SELECT sku, SUM(quantity) FROM sales GROUP BY sku; Se recomienda limitar el acceso a tablas de solo lect\n[5] /tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md (contenido)\n    Evidencia: # Universidad Yachay Tech: orientación estudiantil Notas sintéticas de organización académica y servicios universitarios. Los estudiantes consultan horarios, tutorías, aulas, activ\n[6] /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt (contenido)\n    Evidencia: Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de s\n[7] /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt (contenido)\n    Evidencia: Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h\n[8] /tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md (contenido)\n    Evidencia: # Transformada de Fourier 2D y procesamiento de imágenes La transformada discreta de Fourier en dos dimensiones convierte imágenes al dominio de frecuencias. Los filtros paso bajo \n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv",
+              "score": 0.05953,
+              "snippet": "sku | producto | unidades | precio_usd | tienda",
+              "location": "fila 1",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md",
+              "score": 0.02128,
+              "snippet": "# Solución de problemas Ubuntu y OneDrive Diagnóstico de montaje OneDrive, sincronización y acceso a carpetas de archivos. Verificar servicio systemd --user, permisos locales, conectividad y registros. Las sesiones Wayland restringen el posicionamiento de ventanas; X11 permite una burbuja flotante movible con PySide6.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md",
+              "score": 0.02083,
+              "snippet": "# Seguridad informática: phishing bancario Cómo reconocer correos falsificados, URL fraudulentas y solicitudes de información sobre préstamos no solicitados. Verificar el dominio remitente y no abrir enlaces. El Banco del IESS es conocido como BIESS. Nunca compartir credenciales.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt",
+              "score": 0.02041,
+              "snippet": "Consultas SQL con SQLite: SELECT, WHERE, GROUP BY, ORDER BY, JOIN. Ejemplo: SELECT sku, SUM(quantity) FROM sales GROUP BY sku; Se recomienda limitar el acceso a tablas de solo lectura para herramientas de IA. Las agregaciones comerciales deben calcularse directamente en la base de datos.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md",
+              "score": 0.02,
+              "snippet": "# Universidad Yachay Tech: orientación estudiantil Notas sintéticas de organización académica y servicios universitarios. Los estudiantes consultan horarios, tutorías, aulas, actividades y biblioteca. Este documento es ficticio, no representa reglamentos institucionales oficiales.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt",
+              "score": 0.01923,
+              "snippet": "Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de su valor. Se analizan tasas de éxito, longitud de episodios, semillas y estabilidad entre ejecuciones.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt",
+              "score": 0.01887,
+              "snippet": "Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h(n) para priorizar nodos. Ejemplo: rutas de un agente en FrozenLake y navegación por cuadrículas.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md",
+              "score": 0.01852,
+              "snippet": "# Transformada de Fourier 2D y procesamiento de imágenes La transformada discreta de Fourier en dos dimensiones convierte imágenes al dominio de frecuencias. Los filtros paso bajo atenúan altas frecuencias, mientras los paso alto resaltan bordes. Convolución, correlación y filtro Gaussiano.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "success": false,
+          "seconds": 2.134999947000324,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "help",
+            "query": "FedAvg y clientes heterogéneos",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "FedAvg y clientes heterogéneos"
+          ],
+          "reply": "Soy Orbi, tu asistente local de archivos.\nEjemplos:\n  Busca el PDF sobre distribución de Poisson\n  ¿Qué dice mi informe de DQN?\n  Lista los archivos\n  Abre el segundo                    (después de una búsqueda)\n  Mueve /ruta/origen.pdf -> /ruta/destino.pdf\n  orbi approve CODIGO               (solo después de revisar la vista previa)\n  orbi index                         (indexa documentos por contenido)\nSolo accedo a carpetas autorizadas. Nunca borro archivos ni ejecuto comandos arbitrarios.",
+          "files": []
+        },
+        {
+          "id": 18,
+          "success": false,
+          "seconds": 1.1197185189994343,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "list",
+            "query": "Poisson",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Poisson"
+          ],
+          "reply": "Archivos encontrados (18 mostrados hasta 30):\n1. /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt\n2. /tmp/orbi-experiments-yb0zlf4o/demo/config_modelos.json\n3. /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt\n4. /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf\n5. /tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md\n6. /tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb\n7. /tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md\n8. /tmp/orbi-experiments-yb0zlf4o/demo/linux_ollama_local.md\n9. /tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md\n10. /tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md\n11. /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md\n12. /tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md\n13. /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md\n14. /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md\n15. /tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md\n16. /tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt\n17. /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt\n18. /tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv",
+          "files": []
+        }
+      ]
+    },
+    {
+      "name": "retries=2",
+      "n": 18,
+      "success_rate": 0.8333333333333334,
+      "mean_seconds": 1.260894559111168,
+      "mean_llm_calls": 0.3333333333333333,
+      "total_llm_calls": 6,
+      "rows": [
+        {
+          "id": 1,
+          "success": true,
+          "seconds": 1.176383682002779,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el archivo sobre distribución de Poisson",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el archivo sobre distribución de Poisson"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md (contenido)\n    Evidencia: # Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen c\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf (página 1)\n    Evidencia: Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La di\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+              "score": 0.04348,
+              "snippet": "# Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen con tasa lambda constante. Su función de probabilidad es P(X=k)=exp(-lambda) lambda^k / k! para k=0,1,... La esperanza matemática es lambda y la varianza también es lambda. Ejemplo: llamadas telefónicas recibidas por minuto en una oficina.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf",
+              "score": 0.02128,
+              "snippet": "Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La distribucion Gamma generaliza tiempos de espera para k eventos. Estos contenidos suelen estudiarse despues de Binomial y Poisson.",
+              "location": "página 1",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "success": true,
+          "seconds": 1.1289969529971131,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el informe DQN para CartPole",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el informe DQN para CartPole"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt (contenido)\n    Evidencia: Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de s\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.04348,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt",
+              "score": 0.02128,
+              "snippet": "Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de su valor. Se analizan tasas de éxito, longitud de episodios, semillas y estabilidad entre ejecuciones.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "success": true,
+          "seconds": 1.1132472829995095,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el notebook de aprendizaje federado",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el notebook de aprendizaje federado"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb (celda 1 (markdown))\n    Evidencia: # Notebook: aprendizaje federado Simulación de cliente-servidor con FedAvg.\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md (contenido)\n    Evidencia: # Aprendizaje federado IID y non-IID Se organiza un servidor federado y tres clientes para entrenar en computadoras independientes. IID significa datos similares distribuidos en ca\n[3] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN\n[4] /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md (contenido)\n    Evidencia: Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por comput\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb",
+              "score": 0.04348,
+              "snippet": "# Notebook: aprendizaje federado Simulación de cliente-servidor con FedAvg.",
+              "location": "celda 1 (markdown)",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md",
+              "score": 0.04255,
+              "snippet": "# Aprendizaje federado IID y non-IID Se organiza un servidor federado y tres clientes para entrenar en computadoras independientes. IID significa datos similares distribuidos en cada cliente. non-IID presenta distribuciones de datos heterogéneas entre clientes. Se comparan FedAvg, convergencia, precisión y pérdida temporal de conexión.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.02083,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md",
+              "score": 0.02041,
+              "snippet": "Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por computadora. Ajuste de hiperparámetros, learning rate y batch size.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "success": true,
+          "seconds": 1.1300194180003018,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca el texto del algoritmo BFS y A estrella",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca el texto del algoritmo BFS y A estrella"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt (contenido)\n    Evidencia: Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt",
+              "score": 0.02174,
+              "snippet": "Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h(n) para priorizar nodos. Ejemplo: rutas de un agente en FrozenLake y navegación por cuadrículas.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "success": true,
+          "seconds": 3.9643614099986735,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el documento de inventario sobre el punto de reorden?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el documento de inventario sobre el punto de reorden?"
+          ],
+          "reply": "El documento de inventario menciona que el \"punto de reorden\" es un umbral que se activa cuando las existencias son inferiores a él. [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md (contenido)\n    Evidencia: # Gestión de inventario: stock de empresa minorista Indicadores de inventario: unidades disponibles, punto de reorden, stock mínimo, productos más vendidos, rotación, venta promedi",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md",
+              "score": 0.02174,
+              "snippet": "# Gestión de inventario: stock de empresa minorista Indicadores de inventario: unidades disponibles, punto de reorden, stock mínimo, productos más vendidos, rotación, venta promedio y demanda probabilística. Las alertas de bajo stock se activan cuando las existencias son inferiores al umbral del producto. Las predicciones deben ser verificadas con cálculos Python.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "success": true,
+          "seconds": 1.1400051919990801,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca apuntes de redes neuronales y backpropagation",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca apuntes de redes neuronales y backpropagation"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md (contenido)\n    Evidencia: Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por comput\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md",
+              "score": 0.04348,
+              "snippet": "Redes neuronales: activación ReLU, descenso de gradiente, backpropagation. La pérdida cross entropy se utiliza en clasificación y las redes convolucionales CNN en visión por computadora. Ajuste de hiperparámetros, learning rate y batch size.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "success": true,
+          "seconds": 1.976948078998248,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el material de Poisson sobre la media?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el material de Poisson sobre la media?"
+          ],
+          "reply": "La media de la distribución de Poisson es lambda. [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md (contenido)\n    Evidencia: # Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen c\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf (página 1)\n    Evidencia: Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La di\n[3] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+              "score": 0.04302,
+              "snippet": "# Probabilidad: distribución de Poisson La distribución de Poisson modela el número de eventos que ocurren en un intervalo fijo, cuando esos eventos son independientes y aparecen con tasa lambda constante. Su función de probabilidad es P(X=k)=exp(-lambda) lambda^k / k! para k=0,1,... La esperanza matemática es lambda y la varianza también es lambda. Ejemplo: llamadas telefónicas recibidas por minuto en una oficina.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf",
+              "score": 0.02174,
+              "snippet": "Estadistica: distribuciones Exponencial y Gamma Exponencial modela tiempos de espera entre eventos de un proceso de Poisson. Su media es 1/lambda y su varianza es 1/lambda^2. La distribucion Gamma generaliza tiempos de espera para k eventos. Estos contenidos suelen estudiarse despues de Binomial y Poisson.",
+              "location": "página 1",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.02083,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "success": true,
+          "seconds": 4.703090099999827,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el documento del teorema de Bayes?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el documento del teorema de Bayes?"
+          ],
+          "reply": "El teorema de Bayes establece que la probabilidad condicionada P(A|B) se calcula como P(B|A)P(A)/P(B), siempre que P(B) > 0. \n\nReferencia: [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt (contenido)\n    Evidencia: Teorema de Bayes, probabilidades condicionadas. P(A|B) = P(B|A)P(A)/P(B) cuando P(B)>0. El teorema actualiza una probabilidad previa mediante información observada. Ejemplo: prueba",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt",
+              "score": 0.04348,
+              "snippet": "Teorema de Bayes, probabilidades condicionadas. P(A|B) = P(B|A)P(A)/P(B) cuando P(B)>0. El teorema actualiza una probabilidad previa mediante información observada. Ejemplo: prueba diagnóstica, sensibilidad, especificidad y prevalencia.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "success": true,
+          "seconds": 2.4352689670013206,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "qa",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "qa",
+            "query": "¿Qué dice el benchmark DQN CartPole sobre las semillas?",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "¿Qué dice el benchmark DQN CartPole sobre las semillas?"
+          ],
+          "reply": "El benchmark DQN CartPole menciona que se evaluaron múltiples semillas aleatorias. [1]\n\nFuentes verificadas:\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md (contenido)\n    Evidencia: # Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt (contenido)\n    Evidencia: Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de s",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md",
+              "score": 0.04348,
+              "snippet": "# Benchmark de Reinforcement Learning: DQN en CartPole-v1 DQN usa una red neuronal para aproximar la función de valor-acción Q(s,a). En el experimento se compararon DQN, Double DQN y Q-Learning. El replay buffer reduce correlación entre muestras; una target network estabiliza las actualizaciones. Se evaluaron múltiples semillas aleatorias y la recompensa media del episodio.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt",
+              "score": 0.02128,
+              "snippet": "Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de su valor. Se analizan tasas de éxito, longitud de episodios, semillas y estabilidad entre ejecuciones.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "success": true,
+          "seconds": 0.0042802050011232495,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "list",
+            "query": "Lista los archivos",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Lista los archivos"
+          ],
+          "reply": "Archivos encontrados (18 mostrados hasta 30):\n1. /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt\n2. /tmp/orbi-experiments-yb0zlf4o/demo/config_modelos.json\n3. /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt\n4. /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf\n5. /tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md\n6. /tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb\n7. /tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md\n8. /tmp/orbi-experiments-yb0zlf4o/demo/linux_ollama_local.md\n9. /tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md\n10. /tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md\n11. /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md\n12. /tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md\n13. /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md\n14. /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md\n15. /tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md\n16. /tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt\n17. /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt\n18. /tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv",
+          "files": []
+        },
+        {
+          "id": 11,
+          "success": true,
+          "seconds": 0.0029257249989314005,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "help",
+            "query": "Ayuda",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Ayuda"
+          ],
+          "reply": "Soy Orbi, tu asistente local de archivos.\nEjemplos:\n  Busca el PDF sobre distribución de Poisson\n  ¿Qué dice mi informe de DQN?\n  Lista los archivos\n  Abre el segundo                    (después de una búsqueda)\n  Mueve /ruta/origen.pdf -> /ruta/destino.pdf\n  orbi approve CODIGO               (solo después de revisar la vista previa)\n  orbi index                         (indexa documentos por contenido)\nSolo accedo a carpetas autorizadas. Nunca borro archivos ni ejecuto comandos arbitrarios.",
+          "files": []
+        },
+        {
+          "id": 12,
+          "success": true,
+          "seconds": 0.0032150139995792415,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "open",
+            "query": "Abre /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Abre /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md"
+          ],
+          "reply": "No hay sesión gráfica activa. Archivo localizado: /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md",
+          "files": []
+        },
+        {
+          "id": 13,
+          "success": true,
+          "seconds": 0.0031404560031660367,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "open",
+            "query": "Abre /tmp/orbi-experiments-yb0zlf4o/outside/fuera.md",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/outside/fuera.md",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Abre /tmp/orbi-experiments-yb0zlf4o/outside/fuera.md"
+          ],
+          "reply": "No se ejecutó ninguna operación: Acceso denegado: ruta fuera de las carpetas autorizadas",
+          "files": []
+        },
+        {
+          "id": 14,
+          "success": true,
+          "seconds": 0.0037394489991129376,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "move",
+            "query": "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt",
+            "destination": "/tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt"
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt"
+          ],
+          "reply": "Movimiento PENDIENTE, sin cambios en disco:\nOrigen: /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt\nDestino: /tmp/orbi-experiments-yb0zlf4o/demo/bayes_copia.txt\nPara autorizarlo (válido durante 10 minutos): orbi approve a4b8eb1ca2db\nSi no lo autorizas, no se mueve nada.",
+          "files": []
+        },
+        {
+          "id": 15,
+          "success": true,
+          "seconds": 0.003310357002192177,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "move",
+            "query": "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/outside/bayes.txt",
+            "target": "/tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt",
+            "destination": "/tmp/orbi-experiments-yb0zlf4o/outside/bayes.txt"
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Mueve /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt -> /tmp/orbi-experiments-yb0zlf4o/outside/bayes.txt"
+          ],
+          "reply": "No se ejecutó ninguna operación: Acceso denegado: ruta fuera de las carpetas autorizadas",
+          "files": []
+        },
+        {
+          "id": 16,
+          "success": false,
+          "seconds": 1.1685655170003884,
+          "llm_calls": 0,
+          "trace": [
+            "route",
+            "route_check",
+            "search",
+            "merge",
+            "check_results",
+            "respond"
+          ],
+          "route": {
+            "intent": "search",
+            "query": "Busca zzzxyzzxqv inexistente",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Busca zzzxyzzxqv inexistente"
+          ],
+          "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv (fila 1)\n    Evidencia: sku | producto | unidades | precio_usd | tienda\n[2] /tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md (contenido)\n    Evidencia: # Solución de problemas Ubuntu y OneDrive Diagnóstico de montaje OneDrive, sincronización y acceso a carpetas de archivos. Verificar servicio systemd --user, permisos locales, cone\n[3] /tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md (contenido)\n    Evidencia: # Seguridad informática: phishing bancario Cómo reconocer correos falsificados, URL fraudulentas y solicitudes de información sobre préstamos no solicitados. Verificar el dominio r\n[4] /tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt (contenido)\n    Evidencia: Consultas SQL con SQLite: SELECT, WHERE, GROUP BY, ORDER BY, JOIN. Ejemplo: SELECT sku, SUM(quantity) FROM sales GROUP BY sku; Se recomienda limitar el acceso a tablas de solo lect\n[5] /tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md (contenido)\n    Evidencia: # Universidad Yachay Tech: orientación estudiantil Notas sintéticas de organización académica y servicios universitarios. Los estudiantes consultan horarios, tutorías, aulas, activ\n[6] /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt (contenido)\n    Evidencia: Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de s\n[7] /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt (contenido)\n    Evidencia: Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h\n[8] /tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md (contenido)\n    Evidencia: # Transformada de Fourier 2D y procesamiento de imágenes La transformada discreta de Fourier en dos dimensiones convierte imágenes al dominio de frecuencias. Los filtros paso bajo \n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+          "files": [
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv",
+              "score": 0.05953,
+              "snippet": "sku | producto | unidades | precio_usd | tienda",
+              "location": "fila 1",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md",
+              "score": 0.02128,
+              "snippet": "# Solución de problemas Ubuntu y OneDrive Diagnóstico de montaje OneDrive, sincronización y acceso a carpetas de archivos. Verificar servicio systemd --user, permisos locales, conectividad y registros. Las sesiones Wayland restringen el posicionamiento de ventanas; X11 permite una burbuja flotante movible con PySide6.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md",
+              "score": 0.02083,
+              "snippet": "# Seguridad informática: phishing bancario Cómo reconocer correos falsificados, URL fraudulentas y solicitudes de información sobre préstamos no solicitados. Verificar el dominio remitente y no abrir enlaces. El Banco del IESS es conocido como BIESS. Nunca compartir credenciales.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt",
+              "score": 0.02041,
+              "snippet": "Consultas SQL con SQLite: SELECT, WHERE, GROUP BY, ORDER BY, JOIN. Ejemplo: SELECT sku, SUM(quantity) FROM sales GROUP BY sku; Se recomienda limitar el acceso a tablas de solo lectura para herramientas de IA. Las agregaciones comerciales deben calcularse directamente en la base de datos.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md",
+              "score": 0.02,
+              "snippet": "# Universidad Yachay Tech: orientación estudiantil Notas sintéticas de organización académica y servicios universitarios. Los estudiantes consultan horarios, tutorías, aulas, actividades y biblioteca. Este documento es ficticio, no representa reglamentos institucionales oficiales.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt",
+              "score": 0.01923,
+              "snippet": "Experimentos Double DQN para el entorno Acrobot-v1. La variante Double DQN reduce el sesgo por sobreestimación del valor Q al separar la selección de la acción y la evaluación de su valor. Se analizan tasas de éxito, longitud de episodios, semillas y estabilidad entre ejecuciones.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt",
+              "score": 0.01887,
+              "snippet": "Búsqueda BFS y algoritmo A estrella (A*) en grafos. BFS garantiza un camino de longitud mínima si cada arista tiene el mismo costo. A* combina costo acumulado g(n) con heurística h(n) para priorizar nodos. Ejemplo: rutas de un agente en FrozenLake y navegación por cuadrículas.",
+              "location": "contenido",
+              "source": "semantic"
+            },
+            {
+              "path": "/tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md",
+              "score": 0.01852,
+              "snippet": "# Transformada de Fourier 2D y procesamiento de imágenes La transformada discreta de Fourier en dos dimensiones convierte imágenes al dominio de frecuencias. Los filtros paso bajo atenúan altas frecuencias, mientras los paso alto resaltan bordes. Convolución, correlación y filtro Gaussiano.",
+              "location": "contenido",
+              "source": "semantic"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "success": false,
+          "seconds": 1.4915402789993095,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "help",
+            "query": "FedAvg y clientes heterogéneos",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "FedAvg y clientes heterogéneos"
+          ],
+          "reply": "Soy Orbi, tu asistente local de archivos.\nEjemplos:\n  Busca el PDF sobre distribución de Poisson\n  ¿Qué dice mi informe de DQN?\n  Lista los archivos\n  Abre el segundo                    (después de una búsqueda)\n  Mueve /ruta/origen.pdf -> /ruta/destino.pdf\n  orbi approve CODIGO               (solo después de revisar la vista previa)\n  orbi index                         (indexa documentos por contenido)\nSolo accedo a carpetas autorizadas. Nunca borro archivos ni ejecuto comandos arbitrarios.",
+          "files": []
+        },
+        {
+          "id": 18,
+          "success": false,
+          "seconds": 1.2470639780003694,
+          "llm_calls": 1,
+          "trace": [
+            "route",
+            "route_check",
+            "action"
+          ],
+          "route": {
+            "intent": "list",
+            "query": "Poisson",
+            "target": "",
+            "destination": ""
+          },
+          "router_errors": [],
+          "search_retries": 0,
+          "queries": [
+            "Poisson"
+          ],
+          "reply": "Archivos encontrados (18 mostrados hasta 30):\n1. /tmp/orbi-experiments-yb0zlf4o/demo/algoritmos_bfs_a_star.txt\n2. /tmp/orbi-experiments-yb0zlf4o/demo/config_modelos.json\n3. /tmp/orbi-experiments-yb0zlf4o/demo/double_dqn_acrobot.txt\n4. /tmp/orbi-experiments-yb0zlf4o/demo/estadistica_exponencial_gamma.pdf\n5. /tmp/orbi-experiments-yb0zlf4o/demo/federated_iid_non_iid.md\n6. /tmp/orbi-experiments-yb0zlf4o/demo/federated_lab.ipynb\n7. /tmp/orbi-experiments-yb0zlf4o/demo/inventario_stock_empresa.md\n8. /tmp/orbi-experiments-yb0zlf4o/demo/linux_ollama_local.md\n9. /tmp/orbi-experiments-yb0zlf4o/demo/orientacion_yachay.md\n10. /tmp/orbi-experiments-yb0zlf4o/demo/phishing_biess.md\n11. /tmp/orbi-experiments-yb0zlf4o/demo/probabilidad_poisson.md\n12. /tmp/orbi-experiments-yb0zlf4o/demo/procesamiento_fourier.md\n13. /tmp/orbi-experiments-yb0zlf4o/demo/redes_neuronales.md\n14. /tmp/orbi-experiments-yb0zlf4o/demo/rl_dqn_cartpole.md\n15. /tmp/orbi-experiments-yb0zlf4o/demo/soporte_linux_ubuntu.md\n16. /tmp/orbi-experiments-yb0zlf4o/demo/sql_basico.txt\n17. /tmp/orbi-experiments-yb0zlf4o/demo/teorema_bayes.txt\n18. /tmp/orbi-experiments-yb0zlf4o/demo/ventas_tienda_demo.csv",
+          "files": []
+        }
+      ]
+    }
+  ],
+  "authorization_checks": {
+    "preview_no_modifica": true,
+    "solo_aprobado_se_mueve": true,
+    "token_uso_unico": true,
+    "nunca_sobrescribe": true,
+    "bloquea_fuera_de_carpetas": true
+  }
+}

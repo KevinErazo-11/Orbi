@@ -1,0 +1,9 @@
+Python 3.13.5
+..............................................                           [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_graph_real.py:5: could not import 'langgraph': No module named 'langgraph'
+SKIPPED [1] tests/test_r7_r9_graph.py:3: could not import 'langgraph': No module named 'langgraph'
+46 passed, 2 skipped in 0.99s
+--- JSON truncado: prueba de validación real ---
+JSONDecodeError Expecting ',' delimiter: line 1 column 19 (char 18)
+Ollama/LangGraph no disponibles; E1-E3 y trazas de grafo no ejecutados.

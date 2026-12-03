@@ -1,0 +1,201 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,booktabs,graphicx,array,tikz,url}
+\usetikzlibrary{arrows.meta,positioning}
+\title{Orbi: A Local Intelligent Agent for Hybrid File Retrieval and Human-Authorized Automation}
+\author{\IEEEauthorblockN{Kevin Erazo and Steven Rodríguez}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Local file assistants must reconcile semantic retrieval and conversational convenience with explicit control over filesystem operations. This paper presents Orbi, a CPU-oriented agent for Spanish-language document search, evidence-grounded question answering, and human-authorized file operations on Linux. The system combines filename and content retrieval through reciprocal rank fusion, a typed state graph with bounded recovery loops, persistent conversational memory, and schema-validated routing. Open-weight Qwen3 models are served locally through Ollama. Evaluation on 18 fixed cases compares sampling parameters, prompting strategies, and graph configurations. Chain-of-thought prompting achieved the highest standalone routing accuracy (83.3\%), whereas the deployed few-shot configuration offered lower mean latency. Both graph configurations completed 15 of 18 tasks successfully; neither activated a recovery loop in the benchmark. Controlled fault injection separately demonstrated recovery from invalid JSON and empty retrieval results. All 55 automated tests passed. Functional desktop tests confirmed evidence-grounded follow-up queries, access restrictions, and approval-gated file movement. The findings identify semantic false positives and ambiguous intent classification as principal limitations rather than establishing a general performance advantage for retries.
+\end{abstract}
+\begin{IEEEkeywords}
+Intelligent agents, hybrid retrieval, retrieval-augmented generation, local language models, human-in-the-loop, LangGraph.
+\end{IEEEkeywords}
+\section{Introduction}
+Students frequently accumulate heterogeneous local documents, including lecture notes, research articles, source code, and computational notebooks. Conventional file navigation relies heavily on filenames and directory structure, which may not correspond to the concepts a user remembers. Finding information inside a document also requires selecting and inspecting the appropriate file. A conversational interface can reduce this friction, but connecting a language model to a filesystem introduces additional concerns: incorrect intent inference, unsupported answers, and unauthorized changes.
+
+Orbi addresses these challenges through a local assistant that accepts Spanish-language requests, retrieves relevant documents, answers questions with source references, and exposes a restricted set of file tools. Its design targets commodity computers, including an intended operating configuration with 8 GB of RAM; the experiments reported here were conducted on a machine with approximately 11 GiB of RAM. Inference and indexing run locally, avoiding dependence on remote generation APIs. The system is intentionally limited to authorized directories and does not expose arbitrary shell execution or file deletion.
+
+The contributions of this work are fourfold: (i) a hybrid retrieval pipeline integrated with persistent conversational state; (ii) structured intent routing and bounded recovery from detectable failures; (iii) tool authorization enforced outside the language model, with explicit human approval for file movement; and (iv) a reproducible experimental protocol that distinguishes routing performance from end-to-end task success. Orbi uses pretrained models rather than introducing a new model or training procedure. Its contribution is the integration and empirical assessment of these components within a restricted local file-management workflow.
+\section{Related Work}
+Lexical retrieval is effective when users know a filename or an exact term, while vector representations enable matching by semantic similarity. The two approaches produce scores on different scales. Reciprocal Rank Fusion (RRF) combines ranked lists without requiring their underlying scores to be calibrated against each other \cite{rrf}. Orbi applies RRF at the file level to combine filename and content rankings.
+
+Retrieval-augmented generation (RAG) conditions language-model output on retrieved evidence \cite{rag}. Orbi uses retrieved text fragments as the context for document question answering and exposes references to the originating files. Unlike a guarantee of factual correctness, these references provide a means for the user to inspect the evidence; errors may still arise from retrieval, excerpt selection, or generation.
+
+LangChain's compositional interfaces support the construction of prompt--model--parser pipelines, while LangGraph provides conditional transitions over shared state \cite{langgraph}. Orbi uses these abstractions to distinguish routing, retrieval, tool execution, and response generation. Local inference is provided by Ollama \cite{ollama} using Qwen3 open-weight language models \cite{qwen}. The design combines deterministic application logic with model inference rather than delegating filesystem decisions entirely to a generative model.
+\section{System Design}
+\subsection{Architecture and State Representation}
+Orbi operates on an Ubuntu filesystem through a command-line interface (CLI) and a PySide6 desktop interface (GUI). A typed state graph coordinates model calls and Python tools, while SQLite maintains the document index, conversation history, and audit records. Figure~\ref{fig:graph} summarizes the execution paths. Vector operations use NumPy over locally stored embeddings; a separate vector database service is not required.
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, box/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=5pt,fill=black!3}, arr/.style={->,thick}, lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node[box] (input) at (0,0) {User\\CLI / GUI};
+\node[box] (route) at (2.5,0) {route\\Rules / Qwen3};
+\node[box] (valid) at (5.2,0) {route\_check\\Schema validation};
+\node[box] (retry) at (3.8,1.6) {route\_retry\\At most 2};
+\node[box] (search) at (8.2,0.7) {search / qa\\Parallel retrieval};
+\node[box] (action) at (8.2,-1.1) {action\\Restricted tools};
+\node[box] (merge) at (11,0.7) {merge\\RRF};
+\node[box] (check) at (13.8,0.7) {check\_results};
+\node[box] (rs) at (11,2.1) {retry\_search\\At most 2};
+\node[box] (resp) at (13.8,-1.1) {respond\\RAG / results};
+\node[box] (end) at (11,-2.35) {End of turn\\SQLite persistence};
+\draw[arr] (input)--(route);\draw[arr] (route)--(valid);
+\draw[arr] (valid.north)|- node[lab,pos=.25,right]{invalid} (retry.east);\draw[arr] (retry.west)-|(route.north);
+\draw[arr] (valid.east)--(search.west);\draw[arr] (valid.east)--(action.west);
+\draw[arr] (search)--(merge);\draw[arr] (merge)--(check);
+\draw[arr] (check.north)|-node[lab,pos=.72,above]{empty} (rs.east);\draw[arr] (rs.west)-|(search.north);
+\draw[arr] (check)--node[lab,right]{finish} (resp);
+\draw[arr] (resp.south)|-(end.east);\draw[arr] (action.south)|-(end.west);
+\end{tikzpicture}
+\caption{Execution graph of Orbi. Search and question answering are distinct nodes sharing a retrieval chain. The action node handles listing, opening, movement proposals, and help. Both recovery loops have explicit retry budgets. The terminal box represents turn-level persistence rather than an additional graph node.}
+\label{fig:graph}
+\end{figure*}
+\begin{table}[!t]\centering
+\caption{Principal fields of the typed agent state}\label{tab:state}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.41\columnwidth}p{.48\columnwidth}}\toprule
+Field & Purpose \\\midrule
+question, session\_id & Original request and session identifier.\\
+history, route & Context and structured decision.\\
+query, queries & Current and attempted queries.\\
+name\_hits, content\_hits & Independent retrieval outputs.\\
+results, reply & Selected evidence and response.\\
+route\_attempts, search\_retries & Recovery counters.\\
+route\_valid, route\_errors & Validation status and errors.\\
+route\_method, trace & Decision method and visited nodes.\\\bottomrule
+\end{tabular}\end{table}
+The state is declared using \texttt{TypedDict}. The graph comprises ten nodes: \texttt{route}, \texttt{route\_check}, \texttt{route\_retry}, \texttt{search}, \texttt{qa}, \texttt{action}, \texttt{merge}, \texttt{check\_results}, \texttt{retry\_search}, and \texttt{respond}. The routing decision selects one of three effective branches: search, question answering, or action. Six intents are supported: search, qa, list, open, move, and help. Each visited node is recorded in the trace, and the original request is retained when a retrieval query is reformulated. Table~\ref{tab:state} lists the principal state fields.
+\subsection{Prompt Engineering and Structured Routing}
+Three production prompt templates are implemented with \texttt{ChatPromptTemplate}: intent classification, document question answering, and query reformulation. The classification template provides a system role, a JSON schema, the current question, corrective feedback when needed, and three input--output examples. The question-answering template receives excerpts, recent conversation history, and the current question; it requests a concise answer with numbered references and treats document text as untrusted data. The reformulation template preserves the original objective and relevant terms while requesting a single-line revised query.
+
+LangChain Expression Language (LCEL) composes the templates, chat models, and parsers. The router requests JSON from Ollama and processes it using \texttt{StrOutputParser}, \texttt{json.loads}, and Pydantic. The schema requires four fields: \texttt{intent}, \texttt{query}, \texttt{target}, and \texttt{destination}. The intent is constrained to an enumeration; incorrect types, additional fields, and missing action arguments are rejected. Heuristic routes undergo the same schema validation. Explicit requests can be classified by Python rules, while ambiguous requests may invoke the language model. Consequently, the model is not the sole authority for execution decisions.
+
+The CLI exposes structured diagnostics through its JSON output option, including the validated route, decision method, retry counters, and visited nodes. These diagnostics are also retained in the audit log. The separation between route validation and permission checks is essential: a syntactically correct action request does not imply authorization to execute it.
+\subsection{Bounded Failure Recovery}
+Two independent recovery mechanisms are implemented as conditional graph cycles. When parsing or schema validation fails, the routing validation node directs execution through \texttt{route\_retry} back to \texttt{route}. The next model invocation includes corrective feedback. After at most two additional attempts, the system validates a heuristic fallback. Invalid structured output is not passed directly to a tool.
+
+The second mechanism handles empty retrieval results. The result-checking node invokes \texttt{retry\_search}, which simplifies or reformulates the query before re-entering the search or question-answering branch. The original intent and authorized roots are preserved. After two additional attempts, the system reports that no matching documents were found. This termination policy prevents unbounded retries but cannot detect every failure: a nonempty list of irrelevant results and a valid but incorrect intent may both bypass recovery.
+\subsection{Indexing and Hybrid Retrieval}
+The index extracts text from supported formats, including PDF, plain text, CSV, source code, and computational notebooks, without executing their contents. Text is segmented into chunks of up to 1100 characters with 150 characters of overlap and at most 24 chunks per file. SQLite stores file paths, metadata, text, and float32 embeddings. Metadata and embedding-model identifiers support incremental indexing. Removed files and files outside the configured roots are excluded from the index.
+
+A \texttt{RunnableParallel} pipeline executes two retrieval branches: filename/path matching and content matching. Their rankings are combined using RRF:
+\begin{equation}
+\mathrm{RRF}(d)=\sum_{j:d\in L_j}\frac{1}{45+r_j(d)},
+\end{equation}
+where $L_j$ is a ranked list and $r_j(d)$ is the rank of document $d$ in that list. When compatible embeddings are available, the content branch uses the weighted score
+\begin{equation}
+S(q,d)=0.55 S_{\mathrm{cos}}(q,d)+0.45 S_{\mathrm{lex}}(q,d),
+\end{equation}
+where cosine similarity is defined as
+\begin{equation}
+S_{\mathrm{cos}}(q,d)=\frac{\mathbf{q}^{\top}\mathbf{d}}{\|\mathbf{q}\|\|\mathbf{d}\|}.
+\end{equation}
+In the absence of embeddings, retrieval uses lexical scores. The fusion stage retains available textual evidence for presentation or subsequent question answering. The scoring weights and relevance thresholds are heuristic design choices, not parameters optimized on an independent validation set.
+\subsection{Local Inference and Sampling Parameters}
+The tested deployment uses \texttt{qwen3:1.7b} as the primary conversational model and \texttt{qwen3:4b} as an alternative. The embedding model is \texttt{embeddinggemma-2:270m}. All are served locally through Ollama. The generation context is limited to 2048 tokens and the output budget to 384 tokens to constrain resource use. The ChatOllama clients set \texttt{reasoning=False}, disabling the model's native thinking mode. The chain-of-thought (CoT) prompt used in the experiments instead provides explicit classification steps and requests only the final JSON output.
+\begin{table}[!t]\centering\caption{Sampling parameters by generative node}\label{tab:params}
+\begin{tabular}{lrrrl}\toprule
+Node & Temp. & top-$p$ & top-$k$ & Rationale\\\midrule
+route & 0.0 & 0.9 & 20 & Stability\\
+retry\_search & 0.2 & 0.9 & 20 & Reformulation\\
+respond (qa) & 0.5 & 0.9 & 40 & Explanation\\\bottomrule\end{tabular}\end{table}
+Table~\ref{tab:params} presents the node-specific settings. Routing favors predictable structured decisions; query reformulation permits limited variation, while question answering allows greater flexibility in natural-language expression. Deterministic tool and validation nodes do not use sampling parameters. The experimental comparison examines alternative routing settings rather than claiming that these production values are universally optimal.
+\subsection{Memory, Tools, and Authorization}
+Conversation history is persisted per session and selectively supplied to the question-answering prompt. Ordinal references such as ``the first one'' are resolved against recent search results. The original ranking is retained when a follow-up question concerns one of its documents. This enables conversational document navigation without requiring a user to repeat a filename or path.
+
+File tools resolve paths and check their membership in user-authorized directories independently of model output. Reading, listing, and opening are constrained by these permissions. File movement is separated into proposal and execution: the proposal describes the source and destination, and execution requires a one-time approval token valid for ten minutes. Existing destinations are not overwritten. No model-generated instruction grants additional permissions. SQLite records relevant events for subsequent inspection. These controls reduce the scope of permitted operations but do not constitute operating-system isolation against adversarial local processes or concurrent filesystem races.
+\section{Experimental Methodology}
+\subsection{Dataset and Execution Environment}
+The fixed benchmark contains 18 labeled Spanish-language requests in \texttt{eval/test\_cases.json}, covering all six intents, forbidden paths, nonexistent documents, and ambiguous queries. Retrieval uses 18 synthetic documents and 23 indexed chunks. The separate 30-query retrieval benchmark is not part of the reported E1--E3 execution. The environment was Ubuntu 26.04.1 LTS on CPU with approximately 11 GiB of RAM, Python 3.13.18, and Ollama 0.40.16. The semantic index was built without reported errors. Qwen3 1.7B was used for all three experiments, with the same model configured as fallback within the evaluator; the 4B alternative was not independently benchmarked.
+
+E1 compares three sampling configurations while holding the few-shot prompt fixed (Table~\ref{tab:e1config}). E2 holds sampling parameters fixed at the deterministic configuration and compares zero-shot, few-shot, and CoT prompting. Both experiments directly evaluate the model-based router without heuristic routing or fallback. Each condition consists of three repetitions of all 18 cases, yielding 54 predictions per condition.
+
+E3 compares the full hybrid agent with retry budgets of zero and two additional attempts. The model, index, tools, and grading criteria remain fixed, with an isolated session for each case and a temporary copy of the document corpus for the evaluation run. Indexing time is excluded from query latency. File opening is evaluated through safe path resolution in a headless environment rather than through a desktop launch.
+\begin{table}[!t]\centering\caption{Sampling configurations evaluated in E1}\label{tab:e1config}
+\begin{tabular}{lrrr}\toprule
+Configuration & Temperature & top-$p$ & top-$k$\\\midrule
+Deterministic & 0.0 & 0.90 & 20\\
+Balanced & 0.6 & 0.90 & 40\\
+Creative & 1.0 & 0.95 & 100\\\bottomrule\end{tabular}\end{table}
+\subsection{Metrics}
+Routing accuracy is the proportion of predictions matching the labeled intent; invalid predictions count as incorrect. Consistency measures the proportion of cases with identical valid intent predictions across the three repetitions. Stability is not equivalent to accuracy. For retrieval tasks, top-three success requires the expected file to appear among the first three results. End-to-end task success additionally requires a correct intent and satisfaction of the case-specific criterion. Question answering uses the expected file, a keyword, and source evidence as automatic proxies for answer quality; these do not replace manual factual assessment.
+
+Latency is measured using a monotonic clock and reported as mean seconds per request. The language-model invocation count includes classification, reformulation, and answer generation, but excludes embedding calls. The design therefore separates task completion, execution time, and generation-call overhead. It does not measure energy consumption or financial cost.
+\section{Results}
+\begin{table}[!t]\centering\caption{E1: Routing performance by sampling configuration}\label{tab:e1}
+\begin{tabular}{lrrr}\toprule
+Configuration & Accuracy & Consistency & Mean (s)\\\midrule
+Deterministic & 77.78\% & 94.44\% & 1.875\\
+Balanced & 75.93\% & 88.89\% & 1.868\\
+Creative & 79.63\% & 88.89\% & 1.850\\\bottomrule\end{tabular}\end{table}
+\begin{table}[!t]\centering\caption{E2: Routing performance by prompting strategy}\label{tab:e2}
+\begin{tabular}{lrrr}\toprule
+Strategy & Accuracy & Consistency & Mean (s)\\\midrule
+Zero-shot & 77.78\% & 100.00\% & 2.939\\
+Few-shot & 77.78\% & 94.44\% & 1.918\\
+CoT & 83.33\% & 100.00\% & 2.857\\\bottomrule\end{tabular}\end{table}
+\begin{table}[!t]\centering\caption{E3: End-to-end agent performance}\label{tab:e3}
+\begin{tabular}{lrrr}\toprule
+Retry budget & Success & Calls/query & Mean (s)\\\midrule
+0 & 83.33\% & 0.33 & 1.688\\
+2 & 83.33\% & 0.33 & 1.261\\\bottomrule\end{tabular}\end{table}
+\subsection{Routing Accuracy and Stability}
+Table~\ref{tab:e1} shows that the creative configuration achieved 43 correct predictions out of 54, compared with 42 for the deterministic configuration and 41 for the balanced configuration. The deterministic setting exhibited the highest consistency (94.44\%). Given the small difference in accuracy and the value of predictable routing, the deterministic setting was retained. These descriptive results do not establish a statistically significant advantage for any configuration.
+
+In E2 (Table~\ref{tab:e2}), CoT achieved 45 correct predictions out of 54, whereas zero-shot and few-shot each achieved 42. CoT and zero-shot were fully consistent across the observed repetitions. Few-shot had the lowest mean latency (1.918 s versus 2.857 s for CoT), motivating its retention in the interactive configuration despite the higher observed CoT accuracy. This is an accuracy--latency trade-off, not evidence that few-shot is superior on all metrics.
+\subsection{End-to-End Task Performance}
+Both E3 configurations succeeded on 15 of 18 cases (Table~\ref{tab:e3}). Each issued six language-model calls in total, corresponding to one third of a call per request on average. Mean latency was 1.688 s without retries and 1.261 s with retries. However, neither recovery loop was activated during E3. Thus, the observed time difference cannot be causally attributed to the recovery mechanism, and no improvement in task success was observed. The complete measurements and per-case outputs are retained in \texttt{eval/results.json}.
+
+Five independent authorization checks passed: proposals leave the filesystem unchanged, approved operations execute, approval tokens are single-use, existing destinations are not overwritten, and paths outside authorized directories are rejected. These checks cover specific expected behaviors, rather than an exhaustive security assessment.
+\subsection{Controlled Fault Injection and Functional Validation}
+The automated suite passed all 55 tests, both before and after final configuration changes (0.54 s in the final run). Controlled fault injection triggered the routing loop with truncated JSON, producing a \texttt{JSONDecodeError} before a valid route was recovered. A second test induced empty retrieval results and verified that query reformulation could recover a relevant document. The traces below summarize the observed paths; the injected responses are simulated, not spontaneous failures of the live Ollama model.
+\begin{figure}[!t]\centering
+\begin{minipage}{.96\columnwidth}\footnotesize\raggedright
+\textbf{Invalid JSON:}\\
+\texttt{route $\to$ route\_check $\to$ route\_retry $\to$}\\
+\texttt{route $\to$ route\_check $\to$ search $\to$ merge}\\
+\texttt{$\to$ check\_results $\to$ respond}\\[4pt]
+\textbf{Empty retrieval:}\\
+\texttt{route $\to$ route\_check $\to$ search $\to$ merge}\\
+\texttt{$\to$ check\_results $\to$ retry\_search $\to$ search}\\
+\texttt{$\to$ merge $\to$ check\_results $\to$ respond}
+\end{minipage}
+\caption{Observed node sequences in controlled recovery tests. The full diagnostic record is available in \texttt{eval/debug\_trace.json}.}\label{fig:trace}
+\end{figure}
+An additional live CLI search located the federated learning notebook. A follow-up question referring to the first result generated a response about FedAvg with an excerpt from the notebook. Direct structured-output testing also returned valid JSON with the native thinking mode disabled. The desktop interface subsequently demonstrated the same retrieval and reference-resolution workflow, opened the selected notebook in an external application, rejected an attempt to open \texttt{/etc/passwd}, and completed a proposed file rename after explicit approval. The original filename was restored, and incremental indexing reported 18 unchanged files and no errors.
+
+In the isolated demonstration, the target notebook ranked second under lexical retrieval and first with embeddings enabled. This is an illustrative single-query observation, not a corpus-wide estimate of retrieval improvement. The main desktop window operated under Wayland; the optional draggable overlay was disabled by the application and remains unverified under X11.
+\section{Discussion}
+\subsection{Failure Modes and Recovery Coverage}
+The same three cases failed in both E3 configurations. Case 16 requested a deliberately nonexistent document (``Busca zzzxyzzxqv inexistente''). Semantic retrieval returned unrelated files, resulting in a nonempty candidate set that bypassed the empty-result recovery loop. This exposes a limitation of using emptiness as the principal recovery trigger. A separate live offline test exhausted its retry budget without inventing a path, although successive reformulations were not distinct.
+
+Cases 17 and 18 consisted of nominal expressions (``FedAvg y clientes heterog\'eneos'' and ``Poisson''). Their predicted intents were help and list, respectively, instead of search. Both decisions satisfied the schema, demonstrating that syntactic validity cannot guarantee semantic correctness. Schema-based retries therefore address structural errors but not all classification failures. Calibrating semantic relevance, detecting underspecified nominal queries, and introducing a clarification or abstention policy are promising directions, but their effectiveness has not yet been measured.
+
+The controlled traces demonstrate bounded recovery when the corresponding trigger is present. E3, in contrast, shows that these mechanisms cannot improve outcomes when the observed failure types fall outside their trigger conditions. This distinction is central to evaluating agent reliability: the existence of a recovery loop is insufficient evidence of a higher task success rate.
+\subsection{Threats to Validity and Operational Limitations}
+The benchmark is small, uses synthetic documents, and repeats the same cases rather than sampling independent real-world workloads. Accuracy and consistency estimates should therefore be interpreted descriptively. The automatic question-answering criteria are coarse proxies for factual correctness, and the quality of generated citations was not systematically annotated by independent reviewers. The experiment does not isolate cold-start effects or background system load, and does not compare latency with native thinking enabled. Consequently, timing differences should not be interpreted as controlled estimates of speedup.
+
+The 8 GB RAM target has not been independently validated. The revised installation script passed syntax checks and the demonstration was run successfully in an existing environment, but a clean installation on a separate machine remains untested. A terminal input incident during the offline demonstration required termination of the interactive process; its cause was not established and it did not recur during the subsequent semantic demonstration. The application does not implement OCR for scanned PDFs or execute notebook cells. The SQLite database is local but not encrypted. The filesystem policy does not provide a hardened security boundary against adversarial concurrent processes. These limitations constrain the scope of the claims to the tested prototype and environment.
+\section{Conclusion}
+Orbi demonstrates the feasibility of combining local hybrid retrieval, conversational memory, structured routing, and human-authorized filesystem operations within a single stateful agent. The evaluation achieved 83.33\% standalone routing accuracy with CoT prompting and 83.33\% end-to-end success under both retry budgets. The deployed few-shot router offered lower observed latency, while fault-injection tests confirmed the behavior of the bounded recovery cycles. Functional tests established that the desktop workflow can retrieve and explain documents and perform approval-gated file operations within the configured roots.
+
+The principal opportunities for improvement are semantic relevance calibration, classification of ambiguous queries, and evaluation of evidence fidelity. Future work should also expand the benchmark to independent document collections, quantify resource consumption on lower-memory devices, and test recovery under naturally occurring failures. The present results support the viability of the architecture without establishing general superiority over alternative retrieval or agent designs.
+\begin{thebibliography}{00}
+\bibitem{rrf} G. V. Cormack, C. L. A. Clarke, and S. B\"uttcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \emph{Proc. ACM SIGIR}, 2009, pp. 758--759.
+\bibitem{rag} P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Advances in Neural Information Processing Systems}, vol. 33, 2020.
+\bibitem{langgraph} LangChain, ``LangGraph documentation.'' [Online]. Available: \url{https://docs.langchain.com/oss/python/langgraph/overview}.
+\bibitem{ollama} Ollama, ``Ollama documentation.'' [Online]. Available: \url{https://docs.ollama.com/}.
+\bibitem{qwen} Qwen Team, ``Qwen3 Technical Report,'' arXiv:2505.09388, 2025.
+\end{thebibliography}
+\clearpage
+\appendices
+\section{Disclosure of Generative AI Assistance}
+ChatGPT assisted with reviewing the initial implementation, proposing modifications to routing, graph construction, prompts and model configuration, generating tests and evaluation scripts, diagnosing installation issues, interpreting experimental output, and drafting and revising the manuscript in English. Kevin Erazo performed the documented local installation, model configuration, automated tests, experimental runs, manuscript compilation, interactive CLI and GUI tests, and application of subsequent code and documentation changes. No separate verification by Steven Rodríguez is asserted beyond the activities documented by the team.
+
+The quantitative results reported in this article derive from local executions with Ollama. Controlled failure traces use simulated responses to make particular errors reproducible and are identified as such. The embedding-model identifier was corrected after an unsuccessful subsequent execution; the results of the completed run were restored from its recorded output and backed up locally. The matching SHA-256 digests of the retained results file and its backup were verified. The revised manuscript preserves these measured values and distinguishes benchmark results from later functional observations.
+
+The authors retain responsibility for reviewing the implementation, confirming the final manuscript, interpreting its results, and disclosing any further AI assistance. The project maintains an additional contribution log in \texttt{docs/AI\_USAGE\_LOG.md}.
+\end{document}

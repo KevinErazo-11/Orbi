@@ -1,0 +1,91 @@
+[
+  {
+    "input": "Poisson",
+    "cause": "JSON truncado inyectado de forma controlada",
+    "fix": "route_retry y validación Pydantic",
+    "output": {
+      "reply": "Encontré estos archivos:\n\n[1] /tmp/orbi-debug-ptrenfme/files/poisson.md (contenido)\n    Evidencia: Poisson: esperanza lambda\n\nPuedes indicar 'abre el segundo' o preguntar por el contenido de uno.",
+      "intent": "search",
+      "files": [
+        {
+          "path": "/tmp/orbi-debug-ptrenfme/files/poisson.md",
+          "score": 0.04348,
+          "snippet": "Poisson: esperanza lambda",
+          "location": "contenido",
+          "source": "lexical"
+        }
+      ],
+      "model": "qwen3:4b",
+      "route": {
+        "intent": "search",
+        "query": "Poisson",
+        "target": "",
+        "destination": ""
+      },
+      "routing_method": "llm",
+      "router_attempts": 2,
+      "router_errors": [
+        "JSONDecodeError"
+      ],
+      "search_retries": 0,
+      "queries": [
+        "Poisson"
+      ],
+      "trace": [
+        "route",
+        "route_check",
+        "route_retry",
+        "route",
+        "route_check",
+        "search",
+        "merge",
+        "check_results",
+        "respond"
+      ],
+      "llm_calls": 2
+    }
+  },
+  {
+    "input": "Busca zzzxyzzxqv",
+    "cause": "No existe archivo coincidente en datos sintéticos",
+    "fix": "retry_search y límite de dos intentos adicionales",
+    "output": {
+      "reply": "No encontré archivos relacionados en las carpetas autorizadas. Si buscas por contenido, ejecuta primero 'orbi index'. Puedes agregar una carpeta con 'orbi config add-root RUTA'.",
+      "intent": "search",
+      "files": [],
+      "model": "qwen3:4b",
+      "route": {
+        "intent": "search",
+        "query": "Busca zzzxyzzxqv",
+        "target": "",
+        "destination": ""
+      },
+      "routing_method": "heuristic",
+      "router_attempts": 0,
+      "router_errors": [],
+      "search_retries": 2,
+      "queries": [
+        "Busca zzzxyzzxqv",
+        "zzzxyzzxqv",
+        "zzzxyzzxqv"
+      ],
+      "trace": [
+        "route",
+        "route_check",
+        "search",
+        "merge",
+        "check_results",
+        "retry_search",
+        "search",
+        "merge",
+        "check_results",
+        "retry_search",
+        "search",
+        "merge",
+        "check_results",
+        "respond"
+      ],
+      "llm_calls": 0
+    }
+  }
+]

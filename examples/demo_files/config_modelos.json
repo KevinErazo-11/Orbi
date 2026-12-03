@@ -1,0 +1,7 @@
+{
+  "runtime": "Ollama",
+  "primary": "qwen3:4b",
+  "fallback": "qwen3:1.7b",
+  "embeddings": "embeddinggemma-2:latest",
+  "ram_gb": 8
+}

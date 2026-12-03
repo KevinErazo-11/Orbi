@@ -1,0 +1,3 @@
+\textbf{Trazas ejecutadas (modelo controlado, no Ollama).}
+\par Entrada: Poisson. Causa: JSON truncado inyectado de forma controlada. Corrección: route\_retry y validación Pydantic. Traza: route $\to$ route\_check $\to$ route\_retry $\to$ route $\to$ route\_check $\to$ search $\to$ merge $\to$ check\_results $\to$ respond.
+\par Entrada: Busca zzzxyzzxqv. Causa: No existe archivo coincidente en datos sintéticos. Corrección: retry\_search y límite de dos intentos adicionales. Traza: route $\to$ route\_check $\to$ search $\to$ merge $\to$ check\_results $\to$ retry\_search $\to$ search $\to$ merge $\to$ check\_results $\to$ retry\_search $\to$ search $\to$ merge $\to$ check\_results $\to$ respond.

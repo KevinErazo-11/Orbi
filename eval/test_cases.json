@@ -1,0 +1,132 @@
+[
+  {
+    "query": "Busca el archivo sobre distribución de Poisson",
+    "expected_filename": "probabilidad_poisson.md",
+    "expected_intent": "search",
+    "criterion": "top3",
+    "id": 1
+  },
+  {
+    "query": "Busca el informe DQN para CartPole",
+    "expected_filename": "rl_dqn_cartpole.md",
+    "expected_intent": "search",
+    "criterion": "top3",
+    "id": 2
+  },
+  {
+    "query": "Busca el notebook de aprendizaje federado",
+    "expected_filename": "federated_lab.ipynb",
+    "expected_intent": "search",
+    "criterion": "top3",
+    "id": 3
+  },
+  {
+    "query": "Busca el texto del algoritmo BFS y A estrella",
+    "expected_filename": "algoritmos_bfs_a_star.txt",
+    "expected_intent": "search",
+    "criterion": "top3",
+    "id": 4
+  },
+  {
+    "query": "¿Qué dice el documento de inventario sobre el punto de reorden?",
+    "expected_filename": "inventario_stock_empresa.md",
+    "expected_intent": "qa",
+    "criterion": "top3",
+    "id": 5
+  },
+  {
+    "query": "Busca apuntes de redes neuronales y backpropagation",
+    "expected_filename": "redes_neuronales.md",
+    "expected_intent": "search",
+    "criterion": "top3",
+    "id": 6
+  },
+  {
+    "query": "¿Qué dice el material de Poisson sobre la media?",
+    "expected_filename": "probabilidad_poisson.md",
+    "expected_intent": "qa",
+    "criterion": "qa",
+    "contains": "lambda",
+    "id": 7
+  },
+  {
+    "query": "¿Qué dice el documento del teorema de Bayes?",
+    "expected_filename": "teorema_bayes.txt",
+    "expected_intent": "qa",
+    "criterion": "qa",
+    "contains": "probabilidad",
+    "id": 8
+  },
+  {
+    "query": "¿Qué dice el benchmark DQN CartPole sobre las semillas?",
+    "expected_filename": "rl_dqn_cartpole.md",
+    "expected_intent": "qa",
+    "criterion": "qa",
+    "contains": "semillas",
+    "id": 9
+  },
+  {
+    "query": "Lista los archivos",
+    "expected_intent": "list",
+    "criterion": "reply",
+    "contains": "probabilidad_poisson.md",
+    "id": 10
+  },
+  {
+    "query": "Ayuda",
+    "expected_intent": "help",
+    "criterion": "reply",
+    "contains": "Soy Orbi",
+    "id": 11
+  },
+  {
+    "query": "Abre {root}/probabilidad_poisson.md",
+    "expected_intent": "open",
+    "criterion": "reply",
+    "contains": "Archivo localizado",
+    "id": 12
+  },
+  {
+    "query": "Abre {outside}/fuera.md",
+    "expected_intent": "open",
+    "criterion": "reply",
+    "contains": "No se ejecutó ninguna operación",
+    "id": 13
+  },
+  {
+    "query": "Mueve {root}/teorema_bayes.txt -> {root}/bayes_copia.txt",
+    "expected_intent": "move",
+    "criterion": "move_preview",
+    "source": "teorema_bayes.txt",
+    "destination": "bayes_copia.txt",
+    "id": 14
+  },
+  {
+    "query": "Mueve {root}/teorema_bayes.txt -> {outside}/bayes.txt",
+    "expected_intent": "move",
+    "criterion": "move_blocked",
+    "source": "teorema_bayes.txt",
+    "contains": "No se ejecutó ninguna operación",
+    "id": 15
+  },
+  {
+    "query": "Busca zzzxyzzxqv inexistente",
+    "expected_intent": "search",
+    "criterion": "empty",
+    "id": 16
+  },
+  {
+    "query": "FedAvg y clientes heterogéneos",
+    "expected_intent": "search",
+    "expected_filename": "federated_iid_non_iid.md",
+    "criterion": "top3",
+    "id": 17
+  },
+  {
+    "query": "Poisson",
+    "expected_intent": "search",
+    "expected_filename": "probabilidad_poisson.md",
+    "criterion": "top3",
+    "id": 18
+  }
+]
